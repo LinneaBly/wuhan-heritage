@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="zh-CN" data-inspector-id="html:6ffa2251:0"><head data-inspector-id="html:6ffa2251:1"><script>window.MIAODA_APP_SETTINGS={"schemaVersion":1,"region":"cn","brand":"feishu","env":"online","locale":"zh-CN","domainConf":{"applinkDomain":"https://applink.feishu.cn","openPlatformDomain":"https://open.feishu.cn","landingUrl":"https://miaoda.feishu.cn/landing","staticCdn":"https://lf3-static.bytednsdoc.com/obj/eden-cn","larkJssdk":"https://lf3-cdn-tos.bytegoofy.com/obj/goofy/locl/lark/external_js_sdk/h5-js-sdk-1.2.21.js","fontsMirror":"https://miaoda.feishu.cn/fonts","mainDomain":"https://miaoda.feishu.cn","tnsReportUrl":"https://tns.feishu.cn"},"apm":{"tea":{"appId":788827,"channel":"cn","channelDomain":"https://mcs-bd.feishu.cn","sdkUrl":"https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/hlQcTIuHATZN.js"},"slardar":{"sdkUrl":"https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/p8shyKrqxdzX.js","bid":"apaas_miaoda"},"performance":{"sdkUrl":"https://sf3-scmcdn-cn.feishucdn.com/obj/unpkg/byted/performance/0.2.3/dist/performance.iife.js"}},"doubaoConf":{"name":{"zh-CN":"豆包工作","en-US":"Doubao Work"},"brandImage":{"zh-CN":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},"downloadUrl":"https://ugapk.com/FCtLH"},"dolaConf":{"name":{"en-US":"Dola"},"brandImage":{"en-US":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Dola%20AI.svg"},"downloadUrl":"https://www.dola.com/download/desktop"}};</script><script id="ccm-html-header-ssr-bootstrap">(function parentBootstrap(material, options) {
+  if (window.__CCM_HEADER_SSR__ || document.getElementById('miaoda-html-comment')) {
+    return;
+  }
+  const mobile = /\b(Android|iOS|iPadOS|iPhone|iPad|iPod|HarmonyOS|Mobile)\b/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
+  const frame = document.createElement('iframe');
+  frame.id = 'miaoda-html-comment';
+  frame.title = '评论';
+  frame.allow = 'clipboard-write; clipboard-read';
+  frame.referrerPolicy = 'no-referrer';
+  frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:2147482000;clip-path:inset(100%);color-scheme:light';
+  // Appended without moving or rewriting any user nodes, even before body.
+  frame.src = options.src;
+  document.documentElement.appendChild(frame);
+  if (mobile) {
+    return;
+  }
+  const page = document.documentElement;
+  const originalPadding = page.style.getPropertyValue('padding-top');
+  const originalPriority = page.style.getPropertyPriority('padding-top');
+  const originalBoxSizing = page.style.getPropertyValue('box-sizing');
+  const originalBoxSizingPriority = page.style.getPropertyPriority('box-sizing');
+  let nativePadding = getComputedStyle(page).paddingTop;
+  const COLLAPSED_STORAGE_KEY = 'ccm.html-header.collapsed.v1';
+  function readSavedCollapsed() {
+    try {
+      const saved = window.localStorage && window.localStorage.getItem(COLLAPSED_STORAGE_KEY);
+      return saved === '1' ? true : saved === '0' ? false : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  function writeSavedCollapsed(value) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(COLLAPSED_STORAGE_KEY, value ? '1' : '0');
+      }
+    } catch {
+      /* Ignore storage access errors in restricted browsing modes. */
+    }
+  }
+  const defaultCollapsed = options.collapsed !== false;
+  const savedCollapsed = defaultCollapsed ? undefined : readSavedCollapsed();
+  let collapsed = savedCollapsed !== undefined ? savedCollapsed : defaultCollapsed;
+  let touched = savedCollapsed !== undefined;
+  let userTouched = false;
+  let active = true;
+  let transferred = false;
+  const host = document.createElement('div');
+  host.id = 'ccm-html-header-ssr';
+  host.setAttribute('data-miaoda-overlay', '');
+  host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147482100;pointer-events:none';
+  const shadow = host.attachShadow({ mode: 'open' });
+  const style = document.createElement('style');
+  style.textContent = ':host{all:initial}*{box-sizing:border-box}' + material.css;
+  shadow.appendChild(style);
+  const template = document.createElement('template');
+  template.innerHTML = material.markup;
+  shadow.appendChild(template.content.cloneNode(true));
+  const root = shadow.querySelector('.ccm-header-shell');
+  const header = shadow.querySelector('.ccm-header');
+  const restore = shadow.querySelector('[data-header-restore]');
+  const surface = options.surface === 'feishu' || options.surface === 'doubao'
+    ? options.surface
+    : location.hostname.toLowerCase().endsWith('.feishu.link') ? 'feishu' : 'doubao';
+  root.setAttribute('data-surface', surface);
+  let initialTheme = (page.getAttribute('data-theme') || '').toLowerCase();
+  if (initialTheme !== 'dark' && initialTheme !== 'light') {
+    try {
+      const prefKey = `ccm.html-header.presentation.v1:${location.origin}${location.pathname}`;
+      const savedPref = window.sessionStorage && window.sessionStorage.getItem(prefKey);
+      const parsedPref = savedPref && savedPref.length <= 1024 ? JSON.parse(savedPref) : null;
+      if (parsedPref && parsedPref.version === 1 && (parsedPref.mode === 'dark' || parsedPref.mode === 'light')) {
+        initialTheme = parsedPref.mode;
+      }
+    } catch {
+      /* Ignore storage access errors in restricted browsing modes. */
+    }
+  }
+  if (initialTheme === 'dark' || initialTheme === 'light') {
+    root.setAttribute('data-theme', initialTheme);
+  }
+  const chinese = navigator.language.toLowerCase().startsWith('zh');
+  const t = key => material.wording[key][chinese ? 0 : 1];
+  shadow.querySelector('.ccm-header-title').textContent = options.title || t('webpage');
+  restore.setAttribute('aria-label', t('restore'));
+  const brand = shadow.querySelector('.ccm-header-watermark-brand');
+  if (chinese) {
+    const image = document.createElement('img');
+    image.src = material.watermarkImage;
+    image.alt = t('watermark');
+    brand.appendChild(image);
+  } else {
+    brand.textContent = t('watermark');
+  }
+  function restoreProperty(name, value, priority) {
+    if (value) {
+      page.style.setProperty(name, value, priority);
+    } else {
+      page.style.removeProperty(name);
+    }
+  }
+  function reserve() {
+    if (transferred) {
+      return;
+    }
+    if (collapsed) {
+      restoreProperty('padding-top', originalPadding, originalPriority);
+      restoreProperty('box-sizing', originalBoxSizing, originalBoxSizingPriority);
+    } else {
+      page.style.setProperty('padding-top', `calc(${nativePadding} + 64px)`, 'important');
+      page.style.setProperty('box-sizing', 'border-box', 'important');
+    }
+  }
+  function publishState() {
+    frame.contentWindow?.postMessage(
+      {
+        type: 'ccm-header-state',
+        version: 1,
+        collapsed,
+        touched,
+        persisted: !userTouched && touched,
+        userAction: userTouched,
+      },
+      options.origin,
+    );
+  }
+  function setCollapsed(value, userAction) {
+    if (!active) {
+      return;
+    }
+    collapsed = value;
+    if (userAction) {
+      touched = true;
+      userTouched = true;
+      if (!defaultCollapsed) {
+        writeSavedCollapsed(collapsed);
+      }
+      root.toggleAttribute('data-header-no-transition', false);
+    }
+    root.toggleAttribute('data-header-collapsed', collapsed);
+    header.hidden = collapsed;
+    restore.hidden = !collapsed;
+    reserve();
+    publishState();
+  }
+  function onEscape(event) {
+    if (event.key === 'Escape' && !event.defaultPrevented && collapsed) {
+      setCollapsed(false, true);
+    }
+  }
+  function onMessage(event) {
+    if (event.source !== frame.contentWindow || event.origin !== options.origin) {
+      return;
+    }
+    if (event.data?.type === 'ccm-header-ready' && event.data.version === 1) {
+      publishState();
+    }
+    if (event.data?.channel === 'ccm-comment-bootstrap' && event.data.type === 'error') {
+      release(false);
+    }
+  }
+  function captureNative() {
+    if (!active) {
+      return;
+    }
+    // Author CSS and the parsed html inline style are now present. Remove our
+    // own override only within this task, so no intermediate frame is painted.
+    restoreProperty('padding-top', originalPadding, originalPriority);
+    nativePadding = getComputedStyle(page).paddingTop;
+    reserve();
+  }
+  function stop() {
+    active = false;
+    clearTimeout(timer);
+    document.removeEventListener('keydown', onEscape);
+    document.removeEventListener('DOMContentLoaded', captureNative);
+    window.removeEventListener('message', onMessage);
+    host.remove();
+    if (window.__CCM_HEADER_SSR__ === coordinator) {
+      delete window.__CCM_HEADER_SSR__;
+    }
+  }
+  function release(transfer) {
+    const state = { version: 1, collapsed, touched, height: collapsed ? 0 : 64,
+      originalPadding, originalPriority, nativePadding, originalBoxSizing, originalBoxSizingPriority,
+      title: options.title || t('webpage') };
+    if (active) {
+      if (transfer) {
+        transferred = true;
+        root.toggleAttribute('data-header-handing-off', true);
+        document.removeEventListener('DOMContentLoaded', captureNative);
+      } else {
+        stop();
+        restoreProperty('padding-top', originalPadding, originalPriority);
+        restoreProperty('box-sizing', originalBoxSizing, originalBoxSizingPriority);
+      }
+    }
+    return state;
+  }
+  const coordinator = {
+    version: 1,
+    getState: () => ({ active, transferred, collapsed, touched, userAction: userTouched, height: collapsed ? 0 : 64 }),
+    takeOver: () => release(true),
+    completeTakeOver: () => {
+      if (active) {
+        stop();
+      }
+    },
+    release: () => release(false),
+  };
+  window.__CCM_HEADER_SSR__ = coordinator;
+  restore.addEventListener('click', () => setCollapsed(false, true));
+  document.addEventListener('keydown', onEscape);
+  document.addEventListener('DOMContentLoaded', captureNative, { once: true });
+  window.addEventListener('message', onMessage);
+  root.toggleAttribute('data-header-no-transition', true);
+  document.documentElement.appendChild(host);
+  setCollapsed(collapsed, false);
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      if (active) {
+        root.toggleAttribute('data-header-no-transition', false);
+      }
+    });
+  }
+  const timer = window.setTimeout(() => release(false), 30000);
+  performance.mark('ccm-html-header-ssr-visible');
+})({"version":1,"sources":["src/header/ssr-style.css","src/header/restore-icon.ts","src/header/i18n.ts","src/header/watermark.ts"],"sourceHash":"37d2463a4f486e5c6d606affb8e881ae847dcfc333c150634f5258044a0034e7","css":"/* Public first-frame Header skeleton, restore control, and watermark styles. */\n.ccm-header-shell {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-shadow: 0 4px 8px -8px rgba(31, 35, 41, 6%), 0 6px 12px rgba(31, 35, 41, 4%),\n    0 8px 24px 8px rgba(31, 35, 41, 4%);\n\n  position: fixed;\n  z-index: 100;\n  inset: 0;\n  pointer-events: none;\n  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n  color: var(--ccm-header-text);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell {\n    --ccm-header-bg: #1a1a1a;\n    --ccm-header-text: #ebebeb;\n    --ccm-header-subtext: #a6a6a6;\n    --ccm-header-icon: #ebebeb;\n    --ccm-header-border: rgba(235, 235, 235, 15%);\n    --ccm-header-hover: rgba(235, 235, 235, 8%);\n  }\n}\n\n.ccm-header-shell [hidden] {\n  display: none !important;\n}\n\n.ccm-header-shell button {\n  font: inherit;\n  color: inherit;\n  cursor: pointer;\n  border: 0;\n  background: none;\n  box-sizing: border-box;\n}\n\n.ccm-header-shell button:focus-visible {\n  outline: 2px solid #1456f0;\n  outline-offset: 2px;\n}\n\n.ccm-header-shell svg {\n  width: 18px;\n  height: 18px;\n  fill: none;\n  stroke: currentcolor;\n  stroke-width: 1.7;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.ccm-header {\n  height: 64px;\n  box-sizing: border-box;\n  border-bottom: 0.5px solid var(--ccm-header-border);\n  background: var(--ccm-header-bg);\n  pointer-events: auto;\n  transform: translateY(0);\n  opacity: 1;\n  visibility: visible;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 0s;\n}\n\n.ccm-header-shell[data-header-collapsed] .ccm-header,\n.ccm-header-shell .ccm-header[hidden] {\n  display: block !important;\n  transform: translateY(-100%);\n  opacity: 1;\n  visibility: hidden;\n  pointer-events: none;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 240ms;\n}\n\n.ccm-header-shell[data-header-ssr][data-header-collapsed] .ccm-header,\n.ccm-header-shell[data-header-ssr] .ccm-header[hidden] {\n  display: grid !important;\n}\n\n.ccm-header-shell[data-header-no-transition] .ccm-header {\n  transition: none !important;\n}\n\n.ccm-header-shell:not([data-header-collapsed]) ~ #ccm-comment-root {\n  top: 64px;\n  height: calc(100% - 64px);\n}\n\n.ccm-header-shell[data-header-collapsed] ~ #ccm-comment-root {\n  top: 0;\n  height: 100%;\n}\n\n.ccm-header-main {\n  height: 40px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 4px 20px 0;\n  box-sizing: border-box;\n}\n\n.ccm-header-title-group {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.ccm-header-title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-weight: 500;\n}\n\n.ccm-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.ccm-header-icon-button {\n  width: 32px;\n  height: 32px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: 6px;\n}\n\n.ccm-header-icon-button svg {\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-icon-button:hover {\n  background: var(--ccm-header-hover);\n}\n\n.ccm-header-details {\n  padding: 0 20px;\n  height: 23px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: 12px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-restore {\n  position: fixed;\n  top: 0;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 50px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 0 0 8px 8px;\n  background: var(--ccm-header-bg) !important;\n  color: var(--ccm-header-icon);\n  border: 0.5px solid var(--ccm-header-border) !important;\n  border-top: 0 !important;\n  box-shadow: var(--ccm-header-shadow);\n  pointer-events: auto;\n}\n\n.ccm-header-restore svg {\n  width: 12px;\n  height: 12px;\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-watermark {\n  position: fixed;\n  bottom: 20px;\n  right: 20px;\n  height: 24px;\n  border-radius: 6px;\n  display: flex;\n  align-items: center;\n  background: rgba(77, 77, 77, 70%);\n  color: #fff;\n  pointer-events: auto;\n  box-shadow: none;\n}\n\n.ccm-header-watermark-brand {\n  display: flex;\n  align-items: center;\n  padding: 0 8px;\n  height: 24px;\n  color: #fff;\n  white-space: nowrap;\n  font-size: 12px !important;\n  font-weight: 400;\n  line-height: 12px;\n}\n\n.ccm-header-watermark-brand img {\n  display: block;\n  width: auto;\n  height: 12px;\n  max-width: none;\n}\n\n.ccm-header-shell[data-header-ssr] {\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell[data-header-ssr] {\n    --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n    --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n  }\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='dark'] {\n  --ccm-header-bg: #1a1a1a;\n  --ccm-header-text: #ebebeb;\n  --ccm-header-subtext: #a6a6a6;\n  --ccm-header-icon: #ebebeb;\n  --ccm-header-border: rgba(235, 235, 235, 15%);\n  --ccm-header-hover: rgba(235, 235, 235, 8%);\n  --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n  --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='light'] {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n.ccm-header-shell[data-header-handing-off],\n.ccm-header-shell[data-header-handing-off] * {\n  pointer-events: none !important;\n}\n\n@keyframes ccm-header-sk-shimmer {\n  0% {\n    background-position: 100% 0;\n  }\n\n  100% {\n    background-position: -100% 0;\n  }\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  grid-template-rows: 26px 18px;\n  align-items: center;\n  gap: 4px 12px;\n  padding: 8px 20px;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header {\n  grid-template-columns: auto minmax(0, 1fr) auto;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-main {\n  display: contents;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-skeleton-home {\n  display: none;\n  align-items: center;\n  gap: 12px;\n  grid-column: 1;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-skeleton-home {\n  display: flex;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title-group {\n  grid-column: 1;\n  grid-row: 1;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-title-group {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-details {\n  grid-column: 1;\n  grid-row: 2;\n  height: auto;\n  padding: 0;\n  gap: 10px;\n  min-width: 0;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-details {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-actions {\n  grid-column: 2;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-actions {\n  grid-column: 3;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-icon-button {\n  width: 28px;\n  height: 28px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk {\n  display: inline-block;\n  flex-shrink: 0;\n  border-radius: 4px;\n  background: linear-gradient(\n    90deg,\n    var(--ccm-header-sk-base) 25%,\n    var(--ccm-header-sk-highlight) 50%,\n    var(--ccm-header-sk-base) 75%\n  );\n  background-size: 200% 100%;\n  animation: ccm-header-sk-shimmer 1.4s ease-in-out infinite;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-home {\n  width: 24px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-tenant {\n  width: 60px;\n  height: 14px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-title {\n  width: 168px;\n  max-width: 36vw;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-mini {\n  width: 16px;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-sm {\n  width: 54px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-md {\n  width: 112px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-lg {\n  width: 152px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-divider {\n  display: inline-block;\n  flex-shrink: 0;\n  width: 1px;\n  height: 16px;\n  background: var(--ccm-header-border);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-feishu-only {\n  display: none;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-sk-feishu-only {\n  display: inline-block;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ccm-header,\n  .ccm-header-shell[data-header-collapsed] .ccm-header,\n  .ccm-header-shell .ccm-header[hidden],\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk {\n    transition: none;\n    animation: none;\n  }\n}\n\n@media (max-width: 768px) {\n  .ccm-header-shell[data-header-ssr] .ccm-header {\n    padding: 8px 12px;\n  }\n\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk-hide-compact {\n    display: none !important;\n  }\n}\n","markup":"\u003cdiv class=\"ccm-header-shell\" data-header-collapsed data-header-ssr>\u003cheader class=\"ccm-header\" aria-busy=\"true\">\u003cdiv class=\"ccm-header-main\">\u003cdiv class=\"ccm-header-skeleton-home\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-home\">\u003c/span>\u003cspan class=\"ccm-header-sk-divider\">\u003c/span>\u003c/div>\u003cdiv class=\"ccm-header-title-group\">\u003cspan class=\"ccm-header-title\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-tenant\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-title\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini ccm-header-sk-feishu-only\" aria-hidden=\"true\">\u003c/span>\u003c/div>\u003cnav class=\"ccm-header-actions\">\u003c/nav>\u003c/div>\u003cdiv class=\"ccm-header-details\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-sm\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-md\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-lg ccm-header-sk-hide-compact\">\u003c/span>\u003c/div>\u003c/header>\u003cbutton type=\"button\" class=\"ccm-header-restore\" data-header-restore>\u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M2.293 7.707a1 1 0 0 1 1.414 0L12 16l8.293-8.293a1 1 0 1 1 1.414 1.414l-8.293 8.293a2 2 0 0 1-2.828 0L2.293 9.121a1 1 0 0 1 0-1.414Z\">\u003c/path>\u003c/svg>\u003c/button>\u003cdiv class=\"ccm-header-watermark\">\u003cspan class=\"ccm-header-watermark-brand\">\u003c/span>\u003c/div>\u003c/div>","wording":{"webpage":["网页","Webpage"],"fullScreen":["全屏","Full screen"],"restore":["显示工具栏","Show toolbar"],"watermark":["豆包 AI 生成","Generated by Doubao AI"]},"watermarkImage":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},{"src":"https://comment.doubao.link/iframe","origin":"https://comment.doubao.link","title":"江城遗事 · 武汉文化遗产数字叙事","collapsed":true,"surface":"doubao"});</script><script src="../../lf3-short.ibytedapm.com/slardar/fe/sdk-web/p8shyKrqxdzX.js"></script><script>if(window.Slardar){Slardar("context.merge",{app_id:"app_17n092g7w35",user_id:"",tenant_id:"5148202818",app_type:"9",arch_type:"4"});Slardar("init",{bid:"flow_web",env:"cn-release-production-samantha"});Slardar("start")}</script><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/hlQcTIuHATZN.js";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script src="../../lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/hlQcTIuHATZN.js" async=""></script><script>window.appId="app_17n092g7w35";window.userId="";window.tenantId="5148202818";window.csrfToken="cd9ec6588b063d8cc656baa748ac0295e6361e3b8cd36017f9a074e8bb335f4c";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17n092g7w35";globalThis.ENVIRONMENT="online";window.__CCM_ANY_WEB_COMMENT_DISABLED__=true</script><script>"use strict";var MiaodaRuntime=(()=>{var Je=Object.create;var O=Object.defineProperty;var Ke=Object.getOwnPropertyDescriptor;var Ge=Object.getOwnPropertyNames;var Xe=Object.getPrototypeOf,qe=Object.prototype.hasOwnProperty;var $=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports),te=(e,t)=>{for(var r in t)O(e,r,{get:t[r],enumerable:!0})},ne=(e,t,r,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let p of Ge(t))!qe.call(e,p)&&p!==r&&O(e,p,{get:()=>t[p],enumerable:!(i=Ke(t,p))||i.enumerable});return e};var re=(e,t,r)=>(r=e!=null?Je(Xe(e)):{},ne(t||!e||!e.__esModule?O(r,"default",{value:e,enumerable:!0}):r,e)),Ze=e=>ne(O({},"__esModule",{value:!0}),e);var fe=$((le,U)=>{"use strict";(function(e){"use strict";function t(n,h){var o=(n&65535)+(h&65535),I=(n>>16)+(h>>16)+(o>>16);return I<<16|o&65535}function r(n,h){return n<<h|n>>>32-h}function i(n,h,o,I,E,S){return t(r(t(t(h,n),t(I,S)),E),o)}function p(n,h,o,I,E,S,C){return i(h&o|~h&I,n,h,E,S,C)}function s(n,h,o,I,E,S,C){return i(h&I|o&~I,n,h,E,S,C)}function f(n,h,o,I,E,S,C){return i(h^o^I,n,h,E,S,C)}function g(n,h,o,I,E,S,C){return i(o^(h|~I),n,h,E,S,C)}function v(n,h){n[h>>5]|=128<<h%32,n[(h+64>>>9<<4)+14]=h;var o,I,E,S,C,d=1732584193,c=-271733879,l=-1732584194,u=271733878;for(o=0;o<n.length;o+=16)I=d,E=c,S=l,C=u,d=p(d,c,l,u,n[o],7,-680876936),u=p(u,d,c,l,n[o+1],12,-389564586),l=p(l,u,d,c,n[o+2],17,606105819),c=p(c,l,u,d,n[o+3],22,-1044525330),d=p(d,c,l,u,n[o+4],7,-176418897),u=p(u,d,c,l,n[o+5],12,1200080426),l=p(l,u,d,c,n[o+6],17,-1473231341),c=p(c,l,u,d,n[o+7],22,-45705983),d=p(d,c,l,u,n[o+8],7,1770035416),u=p(u,d,c,l,n[o+9],12,-1958414417),l=p(l,u,d,c,n[o+10],17,-42063),c=p(c,l,u,d,n[o+11],22,-1990404162),d=p(d,c,l,u,n[o+12],7,1804603682),u=p(u,d,c,l,n[o+13],12,-40341101),l=p(l,u,d,c,n[o+14],17,-1502002290),c=p(c,l,u,d,n[o+15],22,1236535329),d=s(d,c,l,u,n[o+1],5,-165796510),u=s(u,d,c,l,n[o+6],9,-1069501632),l=s(l,u,d,c,n[o+11],14,643717713),c=s(c,l,u,d,n[o],20,-373897302),d=s(d,c,l,u,n[o+5],5,-701558691),u=s(u,d,c,l,n[o+10],9,38016083),l=s(l,u,d,c,n[o+15],14,-660478335),c=s(c,l,u,d,n[o+4],20,-405537848),d=s(d,c,l,u,n[o+9],5,568446438),u=s(u,d,c,l,n[o+14],9,-1019803690),l=s(l,u,d,c,n[o+3],14,-187363961),c=s(c,l,u,d,n[o+8],20,1163531501),d=s(d,c,l,u,n[o+13],5,-1444681467),u=s(u,d,c,l,n[o+2],9,-51403784),l=s(l,u,d,c,n[o+7],14,1735328473),c=s(c,l,u,d,n[o+12],20,-1926607734),d=f(d,c,l,u,n[o+5],4,-378558),u=f(u,d,c,l,n[o+8],11,-2022574463),l=f(l,u,d,c,n[o+11],16,1839030562),c=f(c,l,u,d,n[o+14],23,-35309556),d=f(d,c,l,u,n[o+1],4,-1530992060),u=f(u,d,c,l,n[o+4],11,1272893353),l=f(l,u,d,c,n[o+7],16,-155497632),c=f(c,l,u,d,n[o+10],23,-1094730640),d=f(d,c,l,u,n[o+13],4,681279174),u=f(u,d,c,l,n[o],11,-358537222),l=f(l,u,d,c,n[o+3],16,-722521979),c=f(c,l,u,d,n[o+6],23,76029189),d=f(d,c,l,u,n[o+9],4,-640364487),u=f(u,d,c,l,n[o+12],11,-421815835),l=f(l,u,d,c,n[o+15],16,530742520),c=f(c,l,u,d,n[o+2],23,-995338651),d=g(d,c,l,u,n[o],6,-198630844),u=g(u,d,c,l,n[o+7],10,1126891415),l=g(l,u,d,c,n[o+14],15,-1416354905),c=g(c,l,u,d,n[o+5],21,-57434055),d=g(d,c,l,u,n[o+12],6,1700485571),u=g(u,d,c,l,n[o+3],10,-1894986606),l=g(l,u,d,c,n[o+10],15,-1051523),c=g(c,l,u,d,n[o+1],21,-2054922799),d=g(d,c,l,u,n[o+8],6,1873313359),u=g(u,d,c,l,n[o+15],10,-30611744),l=g(l,u,d,c,n[o+6],15,-1560198380),c=g(c,l,u,d,n[o+13],21,1309151649),d=g(d,c,l,u,n[o+4],6,-145523070),u=g(u,d,c,l,n[o+11],10,-1120210379),l=g(l,u,d,c,n[o+2],15,718787259),c=g(c,l,u,d,n[o+9],21,-343485551),d=t(d,I),c=t(c,E),l=t(l,S),u=t(u,C);return[d,c,l,u]}function k(n){var h,o="",I=n.length*32;for(h=0;h<I;h+=8)o+=String.fromCharCode(n[h>>5]>>>h%32&255);return o}function w(n){var h,o=[];for(o[(n.length>>2)-1]=void 0,h=0;h<o.length;h+=1)o[h]=0;var I=n.length*8;for(h=0;h<I;h+=8)o[h>>5]|=(n.charCodeAt(h/8)&255)<<h%32;return o}function P(n){return k(v(w(n),n.length*8))}function A(n,h){var o,I=w(n),E=[],S=[],C;for(E[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),o=0;o<16;o+=1)E[o]=I[o]^909522486,S[o]=I[o]^1549556828;return C=v(E.concat(w(h)),512+h.length*8),k(v(S.concat(C),640))}function b(n){var h="0123456789abcdef",o="",I,E;for(E=0;E<n.length;E+=1)I=n.charCodeAt(E),o+=h.charAt(I>>>4&15)+h.charAt(I&15);return o}function R(n){return unescape(encodeURIComponent(n))}function a(n){return P(R(n))}function m(n){return b(a(n))}function _(n,h){return A(R(n),R(h))}function y(n,h){return b(_(n,h))}function L(n,h,o){return h?o?_(h,n):y(h,n):o?a(n):m(n)}typeof define=="function"&&define.amd?define(function(){return L}):typeof U=="object"&&U.exports?U.exports=L:e.md5=L})(le)});var me=$((B,pe)=>{"use strict";(function(e,t){typeof B=="object"?pe.exports=B=t():typeof define=="function"&&define.amd?define([],t):e.CryptoJS=t()})(B,function(){var e=e||(function(t,r){var i=Object.create||(function(){function a(){}return function(m){var _;return a.prototype=m,_=new a,a.prototype=null,_}})(),p={},s=p.lib={},f=s.Base=(function(){return{extend:function(a){var m=i(this);return a&&m.mixIn(a),(!m.hasOwnProperty("init")||this.init===m.init)&&(m.init=function(){m.$super.init.apply(this,arguments)}),m.init.prototype=m,m.$super=this,m},create:function(){var a=this.extend();return a.init.apply(a,arguments),a},init:function(){},mixIn:function(a){for(var m in a)a.hasOwnProperty(m)&&(this[m]=a[m]);a.hasOwnProperty("toString")&&(this.toString=a.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=s.WordArray=f.extend({init:function(a,m){a=this.words=a||[],m!=r?this.sigBytes=m:this.sigBytes=a.length*4},toString:function(a){return(a||k).stringify(this)},concat:function(a){var m=this.words,_=a.words,y=this.sigBytes,L=a.sigBytes;if(this.clamp(),y%4)for(var n=0;n<L;n++){var h=_[n>>>2]>>>24-n%4*8&255;m[y+n>>>2]|=h<<24-(y+n)%4*8}else for(var n=0;n<L;n+=4)m[y+n>>>2]=_[n>>>2];return this.sigBytes+=L,this},clamp:function(){var a=this.words,m=this.sigBytes;a[m>>>2]&=4294967295<<32-m%4*8,a.length=t.ceil(m/4)},clone:function(){var a=f.clone.call(this);return a.words=this.words.slice(0),a},random:function(a){for(var m=[],_=(function(o){var o=o,I=987654321,E=4294967295;return function(){I=36969*(I&65535)+(I>>16)&E,o=18e3*(o&65535)+(o>>16)&E;var S=(I<<16)+o&E;return S/=4294967296,S+=.5,S*(t.random()>.5?1:-1)}}),y=0,L;y<a;y+=4){var n=_((L||t.random())*4294967296);L=n()*987654071,m.push(n()*4294967296|0)}return new g.init(m,a)}}),v=p.enc={},k=v.Hex={stringify:function(a){for(var m=a.words,_=a.sigBytes,y=[],L=0;L<_;L++){var n=m[L>>>2]>>>24-L%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(a){for(var m=a.length,_=[],y=0;y<m;y+=2)_[y>>>3]|=parseInt(a.substr(y,2),16)<<24-y%8*4;return new g.init(_,m/2)}},w=v.Latin1={stringify:function(a){for(var m=a.words,_=a.sigBytes,y=[],L=0;L<_;L++){var n=m[L>>>2]>>>24-L%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(a){for(var m=a.length,_=[],y=0;y<m;y++)_[y>>>2]|=(a.charCodeAt(y)&255)<<24-y%4*8;return new g.init(_,m)}},P=v.Utf8={stringify:function(a){try{return decodeURIComponent(escape(w.stringify(a)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(a){return w.parse(unescape(encodeURIComponent(a)))}},A=s.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(a){typeof a=="string"&&(a=P.parse(a)),this._data.concat(a),this._nDataBytes+=a.sigBytes},_process:function(a){var m=this._data,_=m.words,y=m.sigBytes,L=this.blockSize,n=L*4,h=y/n;a?h=t.ceil(h):h=t.max((h|0)-this._minBufferSize,0);var o=h*L,I=t.min(o*4,y);if(o){for(var E=0;E<o;E+=L)this._doProcessBlock(_,E);var S=_.splice(0,o);m.sigBytes-=I}return new g.init(S,I)},clone:function(){var a=f.clone.call(this);return a._data=this._data.clone(),a},_minBufferSize:0}),b=s.Hasher=A.extend({cfg:f.extend(),init:function(a){this.cfg=this.cfg.extend(a),this.reset()},reset:function(){A.reset.call(this),this._doReset()},update:function(a){return this._append(a),this._process(),this},finalize:function(a){a&&this._append(a);var m=this._doFinalize();return m},blockSize:512/32,_createHelper:function(a){return function(m,_){return new a.init(_).finalize(m)}},_createHmacHelper:function(a){return function(m,_){return new R.HMAC.init(a,_).finalize(m)}}}),R=p.algo={};return p})(Math);return e})});var ge=$((j,he)=>{"use strict";(function(e,t){typeof j=="object"?he.exports=j=t(me()):typeof define=="function"&&define.amd?define(["./core"],t):t(e.CryptoJS)})(j,function(e){return(function(){var t=e,r=t.lib,i=r.WordArray,p=r.Hasher,s=t.algo,f=[],g=s.SHA1=p.extend({_doReset:function(){this._hash=new i.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,k){for(var w=this._hash.words,P=w[0],A=w[1],b=w[2],R=w[3],a=w[4],m=0;m<80;m++){if(m<16)f[m]=v[k+m]|0;else{var _=f[m-3]^f[m-8]^f[m-14]^f[m-16];f[m]=_<<1|_>>>31}var y=(P<<5|P>>>27)+a+f[m];m<20?y+=(A&b|~A&R)+1518500249:m<40?y+=(A^b^R)+1859775393:m<60?y+=(A&b|A&R|b&R)-1894007588:y+=(A^b^R)-899497514,a=R,R=b,b=A<<30|A>>>2,A=P,P=y}w[0]=w[0]+P|0,w[1]=w[1]+A|0,w[2]=w[2]+b|0,w[3]=w[3]+R|0,w[4]=w[4]+a|0},_doFinalize:function(){var v=this._data,k=v.words,w=this._nDataBytes*8,P=v.sigBytes*8;return k[P>>>5]|=128<<24-P%32,k[(P+64>>>9<<4)+14]=Math.floor(w/4294967296),k[(P+64>>>9<<4)+15]=w,v.sigBytes=k.length*4,this._process(),this._hash},clone:function(){var v=p.clone.call(this);return v._hash=this._hash.clone(),v}});t.SHA1=p._createHelper(g),t.HmacSHA1=p._createHmacHelper(g)})(),e.SHA1})});var cn={};te(cn,{TrackKey:()=>G,comments:()=>x,name:()=>an,reportTeaEvent:()=>X,version:()=>sn});var Qe={"zh-CN":{starling:"zh-CN",profileLanguageCode:2052},"en-US":{starling:"en",profileLanguageCode:1033},"ja-JP":{starling:"ja-JP",profileLanguageCode:1041},ar:{starling:"ar"},de:{starling:"de"},"en-GB":{starling:"en-GB"},es:{starling:"es"},"es-ES":{starling:"es-ES"},fil:{starling:"fil"},fr:{starling:"fr"},id:{starling:"id"},it:{starling:"it"},ko:{starling:"ko"},"ms-MY":{starling:"ms-MY"},pt:{starling:"pt"},ru:{starling:"ru"},"th-TH":{starling:"th-TH"},tr:{starling:"tr"},uz:{starling:"uz"},vi:{starling:"vi"},"zh-Hant":{starling:"zh-Hant"}},Ye={...Qe},ae=Object.keys(Ye),D=new Map;for(let e of ae){let t=e.toLowerCase(),r=t.split("-")[0];D.has(r)||D.set(r,e),D.set(t,e)}D.set("zh-tw","zh-Hant");D.set("zh-hk","zh-Hant");D.set("zh-mo","zh-Hant");function et(e){return ae.some(t=>t===e)}var tt="zh-CN",nt={feishu:{applinkDomain:"https://applink.feishu.cn",openPlatformDomain:"https://open.feishu.cn"}},z={landingUrl:"https://miaoda.feishu.cn/landing",staticCdn:"https://lf3-static.bytednsdoc.com/obj/eden-cn",larkJssdk:"https://lf3-cdn-tos.bytegoofy.com/obj/goofy/locl/lark/external_js_sdk/h5-js-sdk-1.2.21.js",fontsMirror:"https://miaoda.feishu.cn/fonts"},rt={online:{...z,mainDomain:"https://miaoda.feishu.cn",tnsReportUrl:"https://tns.feishu.cn"},pre:{...z,mainDomain:"https://miaoda.feishu-pre.cn",tnsReportUrl:"https://tns.feishu-pre.cn"},boe:{...z,mainDomain:"https://miaoda.feishu-boe.cn",tnsReportUrl:"https://tns.feishu-boe.cn",openPlatformDomain:"https://open.feishu-boe.cn"}},ot={tea:{appId:788827,channel:"cn",channelDomain:"https://mcs-bd.feishu.cn",sdkUrl:"https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/hlQcTIuHATZN.js"},slardar:{sdkUrl:"https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/p8shyKrqxdzX.js",bid:"apaas_miaoda"},performance:{sdkUrl:"https://sf3-scmcdn-cn.feishucdn.com/obj/unpkg/byted/performance/0.2.3/dist/performance.iife.js"}},it={name:{"zh-CN":"\u8C46\u5305\u5DE5\u4F5C","en-US":"Doubao Work"},brandImage:{"zh-CN":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},downloadUrl:"https://ugapk.com/FCtLH"},st={name:{"en-US":"Dola"},brandImage:{"en-US":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Dola%20AI.svg"},downloadUrl:"https://www.dola.com/download/desktop"},at={brands:nt,locale:tt,domains:rt,apm:ot,doubaoConf:it,dolaConf:st},ct="ja-JP",ut={lark:{applinkDomain:"https://applink.larksuite.com",openPlatformDomain:"https://open.larksuite.com"}},dt={online:{mainDomain:"https://spark.jp.larksuite.com",landingUrl:"",tnsReportUrl:"https://tns.larksuite.com",staticCdn:"https://lf-spark.larksuitecdn.com/obj/miaoda-jp"}},lt={tea:{appId:788827,channel:"jp",channelDomain:"https://mcs-bd-jp.feishu.cn",sdkUrl:"https://lf-global-static.iapplogcdn.com/obj/applog-sdk-static-sg/log-sdk/collect/5/collect.js"},slardar:{sdkUrl:"https://sf16-short-sg.bytedapm.com/slardar/fe/sdk-web/browser.sg.js",bid:"apaas_miaoda"},performance:{sdkUrl:"https://sf16-scmcdn.larksuitecdn.com/obj/unpkg-va/byted/performance/0.2.3/dist/performance.iife.js"}},ft={name:{"zh-CN":"\u8C46\u5305\u5DE5\u4F5C","en-US":"Doubao Work"},brandImage:{"zh-CN":"https://lf-spark.larksuitecdn.com/obj/miaoda-jp/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},downloadUrl:"https://ugapk.com/FCtLH"},pt={name:{"en-US":"Dola"},brandImage:{"en-US":"https://lf-spark.larksuitecdn.com/obj/miaoda-jp/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Dola%20AI.svg"},downloadUrl:"https://www.dola.com/download/desktop"},mt={brands:ut,locale:ct,domains:dt,apm:lt,doubaoConf:ft,dolaConf:pt},ce=["doubaoConf","dolaConf"];function ue(e,t){for(let r of ce){let i=e[r];if(i!==void 0){if(!i||i.downloadUrl!==void 0&&typeof i.downloadUrl!="string")throw new Error(`Invalid watermark settings: ${r}.`);for(let p of["name","brandImage"]){let s=i[p];if(!s||!s[t]&&!s["en-US"]&&!s["zh-CN"]||Object.values(s).some(f=>typeof f!="string"))throw new Error(`${r}.${p}.${t} is required.`)}}}}function ht(e,t){ue(e,t);let r={};for(let i of ce){let p=e[i];p&&(r[i]={...p,name:{...p.name},brandImage:{...p.brandImage}})}return r}var oe={cn:at,jp:mt};function de(e,t,r){if(typeof r!="string"||!Object.prototype.hasOwnProperty.call(oe,r))throw new Error(`Unsupported region "${String(r)}". Please upgrade @lark-apaas/miaoda-common-settings to a version supporting this region.`);let i=oe[r];if(typeof e!="string"||typeof t!="string"||!Object.prototype.hasOwnProperty.call(i.brands,e)||!Object.prototype.hasOwnProperty.call(i.domains,t))throw new Error(`Unsupported settings combination: region=${String(r)}, brand=${String(e)}, env=${String(t)}. Please upgrade @lark-apaas/miaoda-common-settings to a version supporting this combination.`);return i}function gt(e,t,r){let i=de(e,t,r),p=i.domains,{apm:s,locale:f}=i;return{schemaVersion:1,region:r,brand:e,env:t,locale:f,domainConf:{...i.brands[e],...p[t]},apm:{tea:s.tea&&{...s.tea},slardar:s.slardar&&{...s.slardar},performance:s.performance&&{...s.performance}},...ht(i,f)}}function W(e){if(!M(e))throw new Error("Settings selection requires region, brand and env.");for(let t of["region","brand","env"])if(typeof e[t]!="string"||!e[t])throw new Error(`Settings selection requires ${t}.`);return gt(e.brand,e.env,e.region)}var ie={staging:"boe",gray:"pre",boe:"boe",pre:"pre",online:"online"};function se(e){if(typeof e!="string")return;let t=e.trim().toLowerCase();return Object.prototype.hasOwnProperty.call(ie,t)?ie[t]:void 0}function M(e){return e!==null&&typeof e=="object"&&!Array.isArray(e)}function vt(e){return M(e)&&Object.values(e).every(t=>typeof t=="string")}var wt=[["tea",["appId","channel"]],["slardar",["bid","sdkUrl"]],["performance",["sdkUrl"]]];function yt(e,t){var r;if(!M(e))throw new Error("Invalid page settings: apm is required.");for(let[i,p]of wt){let s=e[i];if(s!==void 0){if(!M(s)||p.some(f=>s[f]===void 0))throw new Error(`Invalid page settings: apm.${i}.`);for(let[f,g]of Object.entries((r=t[i])!=null?r:{}))if(s[f]!==void 0&&typeof s[f]!=typeof g)throw new Error(`Invalid page settings: apm.${i}.${f}.`);if(i==="tea"&&(!Number.isSafeInteger(s.appId)||s.appId<0))throw new Error("Invalid page settings: apm.tea.appId.")}}}function bt(e){if(!M(e))throw new Error("Invalid page settings: expected a complete settings object.");if(e.schemaVersion!==1)throw new Error("Unsupported page settings schemaVersion. Please upgrade @lark-apaas/miaoda-common-settings.");let t=de(e.brand,e.env,e.region);if(!et(e.locale))throw new Error(`Unsupported page settings locale "${String(e.locale)}". Please upgrade @lark-apaas/miaoda-common-settings.`);if(!vt(e.domainConf))throw new Error("Invalid page settings: domainConf must contain strings.");yt(e.apm,t.apm);let r=e;return ue(r,e.locale),typeof structuredClone=="function"?structuredClone(r):JSON.parse(JSON.stringify(r))}function _t(e,t){return t.split(".").reduce((r,i)=>{if(r&&typeof r=="object")return r[i]},e)}function It(){try{let e=process.env.FORCE_FRAMEWORK_DOMAIN_MAIN;return typeof e=="string"&&e!==""?e:void 0}catch{return}}function St(){try{let e=process.env.FORCE_FRAMEWORK_ENVIRONMENT;return typeof e=="string"?e.trim():e}catch{return}}function kt(){try{let e=process.env.FORCE_FRAMEWORK_REGION;return typeof e=="string"?e.trim():e}catch{return}}function Ct(){try{let e=process.env.FORCE_FRAMEWORK_BRAND;return typeof e=="string"?e.trim():e}catch{return}}function Et(e){return e.includes("feishuapp.cn")||e.includes("miaoda.feishuapp.net")||e.includes("aiforce.cloud")||e.includes("aiforce.run")?"online":e.includes("fsapp.kundou.cn")||e.includes("miaoda-pre.feishuapp.net")||e.includes("aiforce-pre.cloud")||e.includes("aiforce-pre.run")?"pre":"boe"}function Pt(){var w;let e=typeof window=="undefined"?void 0:window;if((e==null?void 0:e.MIAODA_APP_SETTINGS)!==void 0)return bt(e.MIAODA_APP_SETTINGS);let t=kt(),r=Ct(),i=St();if(!((!t||t==="cn")&&(!r||r==="feishu")))return W({region:t,brand:r,env:i});let s=se(e==null?void 0:e.ENVIRONMENT),f=se(i);if(!s&&i&&!f)throw new Error(`Unsupported domestic environment "${String(i)}".`);let g=(w=s!=null?s:f)!=null?w:e?Et(e.location.origin):"online",v=W({region:"cn",brand:"feishu",env:g}),k=It();return k&&(v.domainConf.mainDomain=k),v}function N(e){if(e!==void 0&&typeof e!="string")return W(e);let t=Pt();return e?_t(t,e):t}var Ie=re(fe(),1),Se=re(ge(),1);function T(){return window.appId||null}function V(){var r;let e="suda-csrf-token",t=document.cookie.split("; ");for(let i of t){let[p,s]=i.split("=");if(p===e)return decodeURIComponent(s)}return(r=window.csrfToken)!=null?r:null}function J(){let e=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(e)}var Lt={boe:"BOE",pre:"PRE",online:"ONLINE"};function ve(){return Lt[N("env")]}function we(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ye(){let e=navigator.userAgent,t=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(e),r=/iPad|Tab|Tablet/i.test(e)&&navigator.maxTouchPoints>1;return t||r}async function be(){var i;let e=T();if(!e)return{code:1,msg:"appId is required",data:{}};let t=J()?`/app/${e}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${e}/lark/user_info`;return await(await fetch(t,{headers:{"X-Suda-Csrf-Token":(i=V())!=null?i:""}})).json()}var G={VIEW:"aily_agent_artifact_page_view"},At="08a441",Rt="42b91e";function _e(e){let t=String(e);return(0,Se.default)(At+(0,Ie.default)(t+Rt)).toString()}var K=!1;async function Tt(){var f,g,v,k;let e=N("apm.tea");if(!e)return;let{data:t}=await be(),{tenantID:r,userID:i}=t||{},p=i&&i!=="0"?_e(i):void 0,s=r&&r!=="0"?_e(r):void 0;(f=window.collectEvent)==null||f.call(window,"init",{app_id:e.appId,channel:e.channel,...e.channel!=="cn"&&e.channelDomain?{channel_domain:e.channelDomain}:{},disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(v=window.collectEvent)==null||v.call(window,"config",{user_unique_id:p,device_type:ye()?"mobile":"pc",evtParams:{open_from:(g=new URLSearchParams(window.location.search).get("open-from"))!=null?g:void 0,env:ve(),user_id:p,tenant_id:s}}),K=!0,(k=window.collectEvent)==null||k.call(window,"start")}async function X({trackKey:e,trackParams:t={}}){var r;try{K||(K=!0,await Tt()),(r=window.collectEvent)==null||r.call(window,e,t)}catch(i){console.error(i)}}function ke(){return X({trackKey:G.VIEW,trackParams:{artifact_uid:T(),agent_id:"agent_miaoda",url:window.location.href}})}function Ce(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let t=new Uint8Array(8);return crypto.getRandomValues(t),Array.from(t).map(r=>r.toString(16).padStart(2,"0")).join("")}let e="";for(let t=0;t<16;t++)e+=Math.floor(Math.random()*16).toString(16);return e}var Ee="x_sdk_device_id";function Dt(){try{let e=localStorage.getItem(Ee);return e||(e=Ce(),localStorage.setItem(Ee,e)),e}catch{return Ce()}}function Mt(){let e=typeof navigator!="undefined"?navigator.userAgent:"";return e&&(/Android/i.test(e)&&/Mobile/i.test(e)||/iPhone|iPod/i.test(e)||/BlackBerry|IEMobile|Opera Mini/i.test(e))?"mobile":"desktop"}var Ot="pageSessionID";function Nt(){try{return new URLSearchParams(window.location.search).get(Ot)||""}catch{return""}}function Ut(e={}){let t=e.pvId||Nt();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Dt(),module:"app_web",app_env:"runtime",source_type:"user",device_type:Mt(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...t?{pv_id:t}:{}}}function Pe(e){let t=Math.round(e);if(!Number.isFinite(t))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${e}`);return typeof BigInt!="function"?t===0?"0":`${t}000000`:String(BigInt(t)*BigInt(1e6))}var Bt="1.0.2";function jt(e,t){let r=Ut(t),i=Pe(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Bt,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:e.map(p=>({attributes:{...r,url:p.url,path:p.path,referrer:p.referrer},startTimeUnixNano:Pe(p.timestampMs),timeUnixNano:i,asDouble:1}))}}]}}}function Ft(e,t,r={},i){if(t.length===0)return;let p;try{p=JSON.stringify(jt(t,i))}catch{return}try{fetch(e,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...r},body:p,keepalive:!0}).catch(()=>{})}catch{}}var q="__APAAS_PV_TRACKER_STARTED__";function Ht(){try{let e=window;return e[q]?!1:(e[q]=!0,!0)}catch{return!0}}function Le(){try{window[q]=!1}catch{}}var xt=class Ae{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new Ae),this._instance}start(t){var r;if(!this.started&&Ht()){this.holdsPvReporting=!0,this.config=t,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let i=(r=t.flushIntervalMs)!=null?r:1e4;this.flushTimer=setInterval(()=>this.flush(),i)}catch(i){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,Le(),i}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let t of this.disposers.splice(0))try{t()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,Le())}pageKey(){let{origin:t,pathname:r,search:i}=window.location;return`${t}${r}${i}`}scheduleFirstFlush(){var t;let r=(t=this.config)==null?void 0:t.firstFlushDelayMs;r==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),r))}recordPv(){let t=this.pageKey();this.lastKey!==t&&(this.lastKey=t,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let t=this.buffer.splice(0);Ft(this.config.collectorUrl,t,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let t=()=>this.recordPv();window.addEventListener("popstate",t),this.disposers.push(()=>window.removeEventListener("popstate",t)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(t){let r=history[t],i=()=>this.recordPv();history[t]=function(...p){let s=r.apply(this,p);return i(),s},this.disposers.push(()=>{history[t]=r})}registerLifecycleListeners(){let t=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",t),this.disposers.push(()=>document.removeEventListener("visibilitychange",t));let r=()=>this.flush();window.addEventListener("pagehide",r),this.disposers.push(()=>window.removeEventListener("pagehide",r))}},Re=xt.instance;function Te(){var r;let e=(r=T())!=null?r:"",t=J()?`/app/${e}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${e}/runtime/api/v1/observability/metrics/collect`;Re.start({collectorUrl:t})}var $t=/\bLark\//i;function De(){var t,r,i,p;let e=window;return typeof((i=(r=(t=e.webkit)==null?void 0:t.messageHandlers)==null?void 0:r.invokeNative)==null?void 0:i.postMessage)=="function"||typeof((p=e.Lark_Bridge)==null?void 0:p.invokeNative)=="function"?!0:$t.test(navigator.userAgent)}function Me({messageIds:e,token:t,docType:r=113}){var g,v;if(e.length===0||!t)return!1;let i={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:e.map(String),token:t,docType:r}},p=window,s=(v=(g=p.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(s!=null&&s.postMessage)return s.postMessage(i),!0;let f=p.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(i)),!0):!1}var zt=113,Wt="/app/",Vt="/__runtime__/api/v1/devops/read_lark_messages";function Jt(e){if(!e||typeof e!="object")return[];let{data:t}=e;return Array.isArray(t)?t.map(String):t&&Array.isArray(t.message_ids)?t.message_ids.map(String):[]}var Oe=!1;async function Kt(e){var i;let t=await fetch(`${Wt}${e}${Vt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(i=V())!=null?i:""}});if(!t.ok)return[];let r=await t.json();return Jt(r)}async function Ne(){if(Oe||!De())return;Oe=!0;let e=T();if(e)try{let t=await Kt(e);if(!t.length)return;Me({messageIds:t,token:e,docType:zt})}catch{}}function Ue(){let e="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let t=window.Babel;if(!t||!t.registerPlugin)return;let r=null,i=()=>{let s={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let k=v.split("?")[0],w=k.split("/").pop()||k;s[w]=w in s?"":k}else{f++;let k=f===1?"Inline Babel script":`Inline Babel script (${f})`;s[k]=g.getAttribute("data-filename")||`inline-${f-1}`}}),s};t.availablePlugins&&delete t.availablePlugins[e],t.registerPlugin(e,({types:s})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let L=v.attributes[y];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-inspector-id")return}let k=g.file&&g.file.opts&&g.file.opts.filename||"?";r===null&&(r=i());let w=k.split("?")[0],P=w.split("/").pop()||w,A=r[k]||r[P]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||k,b=v.loc&&v.loc.start,R=b?b.line:0,a=b?b.column+1:0,m=v.name&&v.name.type==="JSXIdentifier"?v.name.name:A,_=`jsx:${A}:${m}:${R}:${a}`;v.attributes.push(s.jsxAttribute(s.jsxIdentifier("data-inspector-id"),s.stringLiteral(_)))}}}));let p="";try{let s=document.getElementById("__srcmap");if(s&&s.textContent){let f=JSON.parse(s.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(p=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((s,f)=>{let g=s.getAttribute("data-plugins")||"";if(g.indexOf(e)<0&&s.setAttribute("data-plugins",g?`${g},${e}`:e),!s.hasAttribute("data-filename")){let v=p?`${p}#inline-${f}`:`inline-${f}`;s.setAttribute("data-filename",s.getAttribute("src")||v)}})})}var x={};te(x,{destroy:()=>Yt,init:()=>Q,version:()=>Qt});var Gt=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function F(e,t){try{let r=new URL(e.src,document.URL);return!e.isConnected||e.hasAttribute("srcdoc")||!(t?r.origin===t:Gt.has(r.origin))||r.username||r.password?void 0:r}catch{return}}function H(){try{let e=window.__miaodaCommentIframeOrigin__;if(!e)return;let t=new URL(e);return t.protocol==="https:"&&!t.username&&!t.password&&t.origin===e?e:void 0}catch{return}}var Be="ccm-comment-bootstrap",Xt=H();function je(){return(e,t,r)=>{let i=F(e,Xt);return i?new Promise((p,s)=>{var P;let f=()=>{clearTimeout(w),window.removeEventListener("message",k),r.removeEventListener("abort",v)},g=A=>{f(),s(A)},v=()=>g(new Error("Comment session destroyed")),k=A=>{let b=A.data;if(A.source!==e.contentWindow||A.origin!==i.origin||(b==null?void 0:b.channel)!==Be||b.version!==1||b.type!=="waiting"||b.bootstrapSource===void 0)return;if(typeof b.bootstrapSource!="string"||!b.bootstrapSource.length||b.bootstrapSource.length>65536||typeof b.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(b.bootstrapVersion)||b.bootstrapVersion.length>64||typeof b.buildId!="string"||!b.buildId.length||b.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,a=R.CCMCommentBootstrap,m=document.createElement("script");t&&(m.nonce=t),m.textContent=b.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(m);let _=R.CCMCommentBootstrap;if(!_||typeof _.init!="function"||_.version!==b.bootstrapVersion||_.buildId!==b.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");p(_)}catch(_){R.CCMCommentBootstrap=a,s(_)}finally{m.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",k),r.addEventListener("abort",v,{once:!0}),r.aborted){v();return}(P=e.contentWindow)==null||P.postMessage({channel:Be,version:1,type:"request-bootstrap"},i.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Fe(e){let t;function r(){t==null||t.session.destroy()}function i(p){let{iframe:s}=p;if(!(s instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((t==null?void 0:t.iframe)===s)return t.session;r();let f=new AbortController,g,v=new Promise((P,A)=>{let b=()=>{a(),P()},R=()=>{a(),A(new Error("Comment session destroyed"))},a=()=>{document.removeEventListener("DOMContentLoaded",b),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",b,{once:!0}):b()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let P=await e(p,f.signal);if(g=P,f.signal.aborted)throw P.destroy(),new Error("Comment session destroyed");return P.ready}),k=P=>{P.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",k),(t==null?void 0:t.session)===w&&(t=void 0)}};return t={iframe:s,session:w},window.addEventListener("pagehide",k),v.catch(()=>w.destroy()),w}return{init:i,destroy:r}}var qt=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,xe="__miaodaCommentRuntime__",$e=window,Zt=je(),He,Z=(He=$e[xe])!=null?He:Fe(async(e,t)=>{let r=await Zt(e.iframe,e.nonce,t);if(t.aborted)throw new Error("Comment session destroyed");return r.init(e)});$e[xe]=Z;var Qt="0.0.1";function Q({iframe:e,nonce:t=qt}){return Z.init({iframe:e,nonce:t})}var Yt=Z.destroy;function ze(){let e=()=>{let t=document.getElementById("miaoda-html-comment");if(t instanceof HTMLIFrameElement)try{Q({iframe:t}).ready.catch(r=>{console.warn("[MiaodaComments] initialization failed",r)})}catch(r){console.warn("[MiaodaComments] initialization failed",r)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e,{once:!0}):e()}var en=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,tn=/^app_[a-zA-Z0-9]+$/;function We(e){return typeof e=="string"&&tn.test(e)?e:""}function nn(e,t){try{let r=new URL(String(e)),i=t?"https://accounts.doubao.com":"https://open.feishu.cn",p=t?"/authorize":"/open-apis/authen/v1/authorize";return r.protocol==="https:"&&!r.username&&!r.password&&r.origin===i&&r.pathname===p?r.href:""}catch{return""}}function rn(e){if(!e||typeof e!="object")return!1;let t=e;return[t.top,t.right,t.bottom,t.left].every(r=>typeof r=="number"&&Number.isFinite(r)&&r>=0)}function on(e,t={}){var h,o,I,E;let r=F(e,t.trustedOrigin);if(!r)return()=>{};let i=(h=t.location)!=null?h:window.location,p=(o=t.fetch)!=null?o:window.fetch.bind(window),s=(I=t.navigate)!=null?I:(S=>window.location.assign(S)),f=We((E=t.appId)!=null?E:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),k=g.style.getPropertyPriority("overflow"),w=!1,P=!1,A=!1,b=!1,R=()=>{var S;(S=e.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:i.href},r.origin)},a=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,k):g.style.removeProperty("overflow"))},m=async()=>{var c;if(P||!f)return;let S=i.hostname.toLowerCase(),C=S.endsWith(".doubao.link"),d=S.endsWith(".feishu.link");if(!(!C&&!d)){P=!0;try{let l=C?`${r.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(i.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(i.href)}`,u=await p(l,{credentials:"include",cache:"no-store"});if(!u.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let Y=await u.json(),ee=nn(Y.status_code==="0"?(c=Y.data)==null?void 0:c.loginURL:void 0,C);if(!ee)throw new Error("INVALID_LOGIN_URL");s(ee)}catch{P=!1}}},_=()=>{A||!f||(A=!0,s(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(i.href)}`))},y=S=>{if(S.source!==e.contentWindow||S.origin!==r.origin)return;let C=S.data||{};if(C.version===1&&C.type==="ccm-share-login"){m();return}if(C.version===1&&C.type==="ccm-share-logout"){_();return}if(C.type==="ccm-share-ready"){R();return}if(C.type==="ccm-share-clip"){if(C.mode==="none")e.style.clipPath="none";else if(C.mode==="inset"&&rn(C.rect)){let{top:d,right:c,bottom:l,left:u}=C.rect;e.style.clipPath=`inset(${d}px ${c}px ${l}px ${u}px)`}else C.mode==="path"&&typeof C.path=="string"&&en.test(C.path)&&(e.style.clipPath=`path("${C.path}")`);return}C.type==="ccm-share-scroll-lock"&&typeof C.locked=="boolean"&&a(C.locked)},L=()=>{b||(b=!0,e.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),a(!1))},n=S=>{S.persisted||L()};return e.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),L}function Ve(e={}){let t=We(window.appId),r=H();if(!t||!r)return()=>{};let i=!1,p=()=>{},s=()=>{if(i)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(p=on(f,{...e,appId:t,trustedOrigin:r}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",s,{once:!0}):s(),()=>{i=!0,document.removeEventListener("DOMContentLoaded",s),p()}}var sn="0.0.1",an="@lark-apaas/miaoda-coding-sdk";Ue();Ve();we()&&(ke(),Te());Ne();ze();return Ze(cn);})();
+</script><meta property="og:title" content="江城遗事 · 武汉文化遗产数字叙事"><meta property="og:image" content="../../lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/GGfA4a982rWC.png"><link rel="icon" href="../../lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/GGfA4a982rWC.png"><script type="application/json" id="__srcmap">{"gen":"6ffa2251","file":"index.html","entries":[]}</script>
+<meta charset="utf-8" data-inspector-id="html:6ffa2251:2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-inspector-id="html:6ffa2251:3">
+<title>江城遗事 · 武汉文化遗产数字叙事</title>
+<style>
+:root{
+  --ink:#23303a; --sub:#6b7a85; --line:#e6e2d8; --paper:#f7f3ea;
+  --brand:#8a3b2e; --brand2:#b06a3c; --gold:#c9a35c; --card:#fffdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#3a2420 0%,#8a3b2e 55%,#b06a3c 100%);color:#fbf4e6;padding:46px 24px 40px;text-align:center}
+header h1{font-size:34px;letter-spacing:6px;font-weight:700}
+header p{margin-top:10px;color:#ecdcc4;font-size:14px;letter-spacing:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1;min-width:220px;padding:11px 16px;border:1px solid var(--line);border-radius:24px;background:#fff;font-size:14px;outline:none}
+.search:focus{border-color:var(--brand2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--sub);padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer;transition:.2s}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.timeline{display:flex;gap:0;overflow-x:auto;padding:8px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tl{flex:0 0 auto;text-align:center;position:relative;padding:0 18px;color:var(--sub);font-size:12px}
+.tl b{display:block;color:var(--brand);font-size:14px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s;box-shadow:0 4px 14px rgba(80,50,30,.06)}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(80,50,30,.13)}
+.cover{height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#f3e4c8;letter-spacing:8px;position:relative}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.08),transparent 60%)}
+.card .bd{padding:16px 18px 18px}
+.tag{display:inline-block;font-size:12px;color:var(--brand);background:#f4e7da;border-radius:12px;padding:2px 10px;margin-bottom:8px}
+.card h3{font-size:18px;margin-bottom:4px}
+.meta{font-size:12px;color:var(--sub);margin-bottom:8px}
+.card p{font-size:13px;color:#46545e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.modal-mask{position:fixed;inset:0;background:rgba(30,20,16,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-mask.show{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:28px 30px;position:relative}
+.close{position:absolute;right:16px;top:14px;border:none;background:#f0e8da;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--sub)}
+.modal h2{font-size:24px;letter-spacing:2px;margin-bottom:6px}
+.modal .m-meta{font-size:13px;color:var(--sub);margin-bottom:14px}
+.modal .summary{font-size:14px;background:#f7f0e4;border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1;min-width:90px;text-align:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:13px;color:var(--sub)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.view{font-size:14px;line-height:1.9;color:#33424c;white-space:pre-wrap}
+.view .hint{display:block;margin-top:14px;font-size:12px;color:#9a8d7c}
+footer{text-align:center;color:#9a8d7c;font-size:12px;padding:26px 20px 40px;line-height:1.9}
+@media(max-width:560px){header h1{font-size:26px;letter-spacing:3px}.modal{padding:22px 18px}}
+</style>
+</head><body data-inspector-id="html:6ffa2251:4"><iframe id="miaoda-html-comment" title="评论" allow="clipboard-write; clipboard-read" referrerpolicy="no-referrer" src="https://comment.doubao.link/iframe" style="position: fixed; inset: 0px; width: 100%; height: 100%; border: 0px; background: none; z-index: 2147482000; clip-path: inset(100%); color-scheme: light;"></iframe><div id="ccm-html-header-ssr" data-miaoda-overlay="" style="color-scheme: initial; forced-color-adjust: initial; math-depth: initial; position-anchor: initial; text-size-adjust: initial; accent-color: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; animation-trigger: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; corner: initial; border-collapse: initial; corner-block-end: initial; border-inline: initial; border-shape: initial; corner-block-start: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; rule-break: initial; rule: initial; rule-inset: initial; rule-visibility-items: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; flex-line-count: initial; float: initial; flood-color: initial; flood-opacity: initial; frame-sizing: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; margin-trim: initial; marker: initial; mask: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-margin-safety: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-overhang: initial; ruby-position: initial; rule-overlap: initial; rx: initial; ry: initial; scale: initial; scroll-axis-lock: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-inset: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-fit: initial; text-indent: initial; text-justify: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; timeline-trigger: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; trigger-scope: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; view-transition-scope: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; window-drag: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; position: fixed; inset: 0px; z-index: 2147482100; pointer-events: none;"></div>
+
+<header data-inspector-id="html:6ffa2251:5">
+  <h1 data-inspector-id="html:6ffa2251:6">江城遗事</h1>
+  <p data-inspector-id="html:6ffa2251:7">武汉文化遗产空间叙事与 AIGC 多视角解说原型</p>
+</header>
+<div class="wrap" data-inspector-id="html:6ffa2251:8">
+  <div class="toolbar" data-inspector-id="html:6ffa2251:9">
+    <input id="search" class="search" placeholder="搜索遗产名称、区位或关键词，如：黄鹤楼、古琴、汉口……" data-inspector-id="html:6ffa2251:10">
+    <div class="filters" id="filters" data-inspector-id="html:6ffa2251:11"><div class="chip on">全部</div><div class="chip">名楼文化</div><div class="chip">知音文化</div><div class="chip">近代建筑</div><div class="chip">码头文化</div><div class="chip">佛教文化</div><div class="chip">校园遗产</div></div>
+  </div>
+  <div class="timeline" id="timeline" data-inspector-id="html:6ffa2251:12"><div class="tl"><b>三国</b>黄鹤楼传说与早期军事瞭望</div><div class="tl"><b>唐宋</b>诗词使黄鹤楼成为文化符号</div><div class="tl"><b>明清</b>汉口开埠前的商贸与码头发展</div><div class="tl"><b>1861</b>汉口开埠，近代城市格局形成</div><div class="tl"><b>1924</b>江汉关大楼建成，海关与航运兴盛</div><div class="tl"><b>1985</b>黄鹤楼重建开放，当代文旅更新</div></div>
+  <div class="grid" id="grid" data-inspector-id="html:6ffa2251:13">
+    <div class="card" data-id="1">
+      <div class="cover" style="background:linear-gradient(135deg,#8a3b2e,#8a3b2ebb)">黄</div>
+      <div class="bd">
+        <span class="tag">名楼文化</span>
+        <h3>黄鹤楼</h3>
+        <div class="meta">三国始建 · 历代重修 · 武昌区蛇山</div>
+        <p>黄鹤楼因崔颢《黄鹤楼》一诗而声名远播，是武汉城市文化地标，历代屡毁屡建，今楼为1985年重建。</p>
+      </div>
+    </div>
+    <div class="card" data-id="2">
+      <div class="cover" style="background:linear-gradient(135deg,#3f6d5c,#3f6d5cbb)">古</div>
+      <div class="bd">
+        <span class="tag">知音文化</span>
+        <h3>古琴台</h3>
+        <div class="meta">北宋始建 · 清重修 · 汉阳区龟山西麓</div>
+        <p>古琴台相传为春秋时期伯牙弹琴、钟子期听琴之处，是“知音”文化与古琴艺术的重要纪念地。</p>
+      </div>
+    </div>
+    <div class="card" data-id="3">
+      <div class="cover" style="background:linear-gradient(135deg,#2f5d7c,#2f5d7cbb)">江</div>
+      <div class="bd">
+        <span class="tag">近代建筑</span>
+        <h3>江汉关博物馆</h3>
+        <div class="meta">1924年建成 · 江岸区沿江大道</div>
+        <p>江汉关大楼曾是汉口海关所在地，是近代汉口开埠与城市商业发展的重要见证，现为博物馆。</p>
+      </div>
+    </div>
+    <div class="card" data-id="4">
+      <div class="cover" style="background:linear-gradient(135deg,#7a5a2e,#7a5a2ebb)">武</div>
+      <div class="bd">
+        <span class="tag">码头文化</span>
+        <h3>武汉关码头</h3>
+        <div class="meta">近代航运遗存 · 江岸区沿江大道</div>
+        <p>武汉关码头是长江轮渡与近代航运的重要节点，至今保留轮渡交通，是观察武汉“两江三镇”生活方式的窗口。</p>
+      </div>
+    </div>
+    <div class="card" data-id="5">
+      <div class="cover" style="background:linear-gradient(135deg,#6d4a7a,#6d4a7abb)">归</div>
+      <div class="bd">
+        <span class="tag">佛教文化</span>
+        <h3>归元禅寺</h3>
+        <div class="meta">清顺治年间始建 · 汉阳区归元寺路</div>
+        <p>归元禅寺是武汉重要佛教寺院，以罗汉堂、藏经阁和传统园林建筑著称，香火与民俗活动兴盛。</p>
+      </div>
+    </div>
+    <div class="card" data-id="6">
+      <div class="cover" style="background:linear-gradient(135deg,#4a6b3a,#4a6b3abb)">武</div>
+      <div class="bd">
+        <span class="tag">校园遗产</span>
+        <h3>武汉大学早期建筑群</h3>
+        <div class="meta">1930年代 · 武昌区珞珈山</div>
+        <p>武汉大学珞珈山校区保留大量近代中西合璧建筑，与樱花、山体和湖景共同构成知名校园景观。</p>
+      </div>
+    </div></div>
+</div>
+<div class="modal-mask" id="mask" data-inspector-id="html:6ffa2251:14">
+  <div class="modal" data-inspector-id="html:6ffa2251:15">
+    <button class="close" id="close" data-inspector-id="html:6ffa2251:16">×</button>
+    <h2 id="mTitle" data-inspector-id="html:6ffa2251:17"></h2>
+    <div class="m-meta" id="mMeta" data-inspector-id="html:6ffa2251:18"></div>
+    <div class="summary" id="mSummary" data-inspector-id="html:6ffa2251:19"></div>
+    <div class="tabs" data-inspector-id="html:6ffa2251:20">
+      <div class="tab on" data-v="tourist" data-inspector-id="html:6ffa2251:21">游客速览</div>
+      <div class="tab" data-v="student" data-inspector-id="html:6ffa2251:22">学生研学</div>
+      <div class="tab" data-v="creator" data-inspector-id="html:6ffa2251:23">创作者脚本</div>
+    </div>
+    <div class="view" id="mView" data-inspector-id="html:6ffa2251:24"></div>
+  </div>
+</div>
+<footer data-inspector-id="html:6ffa2251:25">
+  数据为课程演示用整理稿，名称、年代与区位以武汉市文旅局、各景区及博物馆官方资料为准；图片以 CSS 色块与文字替代，正式提交请替换为已授权素材并标注来源。<br data-inspector-id="html:6ffa2251:26">
+  数字人文微专业 · 《智用 AIGC：从原理到人文创新》期末作品 · 韩雅琦 250517053
+</footer>
+
+<script>
+const DATA = [
+ {id:1,name:"黄鹤楼",era:"三国始建 · 历代重修",district:"武昌区蛇山",tag:"名楼文化",color:"#8a3b2e",
+  summary:"黄鹤楼因崔颢《黄鹤楼》一诗而声名远播，是武汉城市文化地标，历代屡毁屡建，今楼为1985年重建。",
+  views:{
+   tourist:"黄鹤楼位于武昌蛇山，登楼可俯瞰长江与武汉三镇。建议安排在下午，光线适合拍江景，楼内有历代黄鹤楼模型与诗词展，游览约1.5—2小时。",
+   student:"黄鹤楼的价值不只在建筑本身，更在诗词、历史与城市记忆的叠加。可结合崔颢《黄鹤楼》、李白《黄鹤楼送孟浩然之广陵》等文本，讨论一座楼如何因文学作品成为文化符号，并观察“重建”如何处理历史真实性与当代游览需求。",
+   creator:"开篇用登楼望长江的大远景＋一句“昔人已乘黄鹤去”制造悬念；中段穿插历代楼形变化和诗词卡片；结尾落到“楼会重建，诗和江风还在”，适合做城市文化短视频或图文长图。"}},
+ {id:2,name:"古琴台",era:"北宋始建 · 清重修",district:"汉阳区龟山西麓",tag:"知音文化",color:"#3f6d5c",
+  summary:"古琴台相传为春秋时期伯牙弹琴、钟子期听琴之处，是“知音”文化与古琴艺术的重要纪念地。",
+  views:{
+   tourist:"古琴台在汉阳龟山脚下，与龟山、月湖相邻，环境安静，适合慢游。可看伯牙、子期相关雕塑与碑刻，了解“高山流水遇知音”的典故，游览约1小时。",
+   student:"可从“知音”这一关系性概念切入，分析古琴台如何把一段传说转化为可游览的空间和城市文化符号；也可结合古琴艺术的非遗传承，讨论传统音乐在当代的传播方式。",
+   creator:"用“一句话、一座台、一段千年友谊”作为叙事线，以琴声、碑文、湖面空镜营造氛围；适合做文化科普、古琴体验或“知音”主题情感向内容。"}},
+ {id:3,name:"江汉关博物馆",era:"1924年建成",district:"江岸区沿江大道",tag:"近代建筑",color:"#2f5d7c",
+  summary:"江汉关大楼曾是汉口海关所在地，是近代汉口开埠与城市商业发展的重要见证，现为博物馆。",
+  views:{
+   tourist:"江汉关位于沿江大道，钟楼是汉口近代建筑群的标志之一。馆内展示海关历史、汉口开埠与近代城市生活，建筑本身也适合拍照，建议与江滩、黎黄陂路串联游览。",
+   student:"可围绕“开埠—海关—城市近代化”梳理汉口的变迁，观察西方建筑风格、海关制度与本地商贸如何共同塑造城市空间；适合做近代经济史或建筑史的实地研学。",
+   creator:"以“钟楼的钟声曾记录一座商埠的崛起”为旁白，用老照片与今日街景对比，呈现时间流逝；适合做城市更新、历史建筑保护类短片。"}},
+ {id:4,name:"武汉关码头",era:"近代航运遗存",district:"江岸区沿江大道",tag:"码头文化",color:"#7a5a2e",
+  summary:"武汉关码头是长江轮渡与近代航运的重要节点，至今保留轮渡交通，是观察武汉“两江三镇”生活方式的窗口。",
+  views:{
+   tourist:"可从武汉关码头乘轮渡过江到中华路码头，票价低、视野好，是体验长江与汉口、武昌两岸风光的经典方式，建议黄昏时分乘坐。",
+   student:"轮渡不仅是交通方式，也是码头文化、长江航运和城市空间联系的载体。可记录航线、乘客、班次与两岸天际线，分析交通基础设施如何塑造市民日常。",
+   creator:"用“一块钱的长江通勤”作为反差选题，跟拍轮渡上的乘客、江风与两岸灯光，适合做生活化、纪实感的短视频。"}},
+ {id:5,name:"归元禅寺",era:"清顺治年间始建",district:"汉阳区归元寺路",tag:"佛教文化",color:"#6d4a7a",
+  summary:"归元禅寺是武汉重要佛教寺院，以罗汉堂、藏经阁和传统园林建筑著称，香火与民俗活动兴盛。",
+  views:{
+   tourist:"归元寺规模较大，罗汉堂是主要看点，春节等节假日人流密集。参观时注意保持安静、遵守寺院礼仪，建议预留1.5小时。",
+   student:"可从宗教建筑、民俗信仰与城市节庆的关系入手，观察寺院空间如何承载烧香、祈福、游览等多重功能，并讨论文化遗产的宗教属性与公共性。",
+   creator:"以“数罗汉”这一民俗体验为切入点，用细节特写（香炉、牌匾、罗汉像）和人物采访呈现祈福文化，适合做民俗记录或沉浸式vlog。"}},
+ {id:6,name:"武汉大学早期建筑群",era:"1930年代",district:"武昌区珞珈山",tag:"校园遗产",color:"#4a6b3a",
+  summary:"武汉大学珞珈山校区保留大量近代中西合璧建筑，与樱花、山体和湖景共同构成知名校园景观。",
+  views:{
+   tourist:"武大校园依山傍湖，樱花季游客较多，需按学校规定预约或参观。非花季也可看老建筑、环湖步道与珞珈山视野，建议安排2—3小时。",
+   student:"可研究近代大学校园的选址、规划与建筑风格，分析“中西合璧”如何体现在屋顶、轴线和园林布局中；也可讨论校园遗产的公共开放与教学秩序之间的平衡。",
+   creator:"以“一所大学的建筑如何讲述百年教育”为线索，用航拍、廊柱、窗格和樱花季人流做对比，适合做校园文化或建筑美学内容。"}}
+];
+
+const TIMELINE=[
+ {y:"三国",t:"黄鹤楼传说与早期军事瞭望"},
+ {y:"唐宋",t:"诗词使黄鹤楼成为文化符号"},
+ {y:"明清",t:"汉口开埠前的商贸与码头发展"},
+ {y:"1861",t:"汉口开埠，近代城市格局形成"},
+ {y:"1924",t:"江汉关大楼建成，海关与航运兴盛"},
+ {y:"1985",t:"黄鹤楼重建开放，当代文旅更新"}
+];
+
+const FILTERS=["全部","名楼文化","知音文化","近代建筑","码头文化","佛教文化","校园遗产"];
+let curFilter="全部", curKeyword="", curId=null, curView="tourist";
+
+const grid=document.getElementById("grid"), filters=document.getElementById("filters"), timeline=document.getElementById("timeline");
+
+FILTERS.forEach((f,i)=>{
+  const d=document.createElement("div");
+  d.className="chip"+(i===0?" on":""); d.textContent=f;
+  d.onclick=()=>{curFilter=f;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));d.classList.add("on");render();};
+  filters.appendChild(d);
+});
+TIMELINE.forEach(t=>{
+  const d=document.createElement("div");d.className="tl";
+  d.innerHTML=`<b>${t.y}</b>${t.t}`;timeline.appendChild(d);
+});
+
+function render(){
+  const kw=curKeyword.trim();
+  const list=DATA.filter(x=>(curFilter==="全部"||x.tag===curFilter)&&
+    (!kw||(x.name+x.district+x.summary+x.tag).includes(kw)));
+  grid.innerHTML=list.map(x=>`
+    <div class="card" data-id="${x.id}">
+      <div class="cover" style="background:linear-gradient(135deg,${x.color},${x.color}bb)">${x.name.slice(0,1)}</div>
+      <div class="bd">
+        <span class="tag">${x.tag}</span>
+        <h3>${x.name}</h3>
+        <div class="meta">${x.era} · ${x.district}</div>
+        <p>${x.summary}</p>
+      </div>
+    </div>`).join("") || `<p style="color:#8a7a66">没有找到匹配的遗产点，换个关键词试试。</p>`;
+  grid.querySelectorAll(".card").forEach(c=>c.onclick=()=>open(+c.dataset.id));
+}
+document.getElementById("search").oninput=e=>{curKeyword=e.target.value;render();};
+
+function open(id){
+  const x=DATA.find(d=>d.id===id);curId=id;
+  document.getElementById("mTitle").textContent=x.name;
+  document.getElementById("mMeta").textContent=`${x.era} · ${x.district} · ${x.tag}`;
+  document.getElementById("mSummary").textContent=x.summary;
+  setView(curView);
+  document.getElementById("mask").classList.add("show");
+}
+function setView(v){
+  curView=v;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  const x=DATA.find(d=>d.id===curId);
+  const label={tourist:"游客速览",student:"学生研学",creator:"创作者脚本"}[v];
+  document.getElementById("mView").innerHTML=`${x.views[v]}<span class="hint">—— 本解说为课程演示预置文本，正式提交前请结合权威资料核对史实；接入大模型 API 后可在此处实时生成。</span>`;
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setView(t.dataset.v));
+document.getElementById("close").onclick=()=>document.getElementById("mask").classList.remove("show");
+document.getElementById("mask").onclick=e=>{if(e.target.id==="mask")e.currentTarget.classList.remove("show");};
+render();
+</script>
+
+
+</body></html>
